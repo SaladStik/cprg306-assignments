@@ -1,22 +1,58 @@
 import Link from "next/link";
 
 export default function Home() {
-  const weekDemos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 max-w-5xl w-full items-center justify-between text-sm">
-        <h1 className="text-4xl font-bold mb-5">Web Development 2 Demos</h1>
-        <div className="text-lg">
-          <ul>
-            {weekDemos.map((week) => (
-              <li key={week} className="hover:text-green-400 hover:underline">
-                <Link href={`/week-${week}`}>Week {week} Demo</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <main className="min-h-screen bg-slate-900 text-white p-8">
+      <h1 className="text-4xl font-bold mb-8">
+        CPRG 306: Web Development 2 - Assignments
+      </h1>
+      <ul className="space-y-4 text-xl">
+        <li>
+          <Link href="/week-2" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 2 - Student Info
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-3" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 3 - Shopping List (Static)
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-4" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 4 - New Item (Quantity)
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-5" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 5 - New Item (Full Form)
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-6" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 6 - Shopping List (Sortable)
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-7" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 7 - Shopping List (Add Items)
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-8" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 8 - Shopping List (Meal Ideas)
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-9" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 9 - Shopping List (Authentication)
+          </Link>
+        </li>
+        <li>
+          <Link href="/week-10" className="text-blue-400 hover:text-blue-300 hover:underline">
+            Week 10 - Shopping List (Database)
+          </Link>
+        </li>
+      </ul>
     </main>
   );
 }

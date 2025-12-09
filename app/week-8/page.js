@@ -1,65 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import eventsData from "./events.json";
-import NewEvent from "./new-event";
-import EventList from "./event-list";
-import Weather from "./weather";
+import NewItem from "./new-item";
+import ItemList from "./item-list";
+import MealIdeas from "./meal-ideas";
+import itemsData from "./items.json";
 
 export default function Page() {
-  // read events from events.json and convert date strings to Date objects
-  const [events, setEvents] = useState(
-    eventsData.map((event) => ({
-      ...event,
-      date: new Date(event.date),
-    }))
-  );
+  const [items, setItems] = useState(itemsData);
+  const [selectedItemName, setSelectedItemName] = useState("");
 
-  const [newEventOpen, setNewEventOpen] = useState(false);
-
-  const handleCreateEvent = (event) => {
-    setEvents([...events, event]);
+  const handleAddItem = (item) => {
+    setItems([...items, item]);
   };
 
-  const handleCloseNewEvent = () => {
-    setNewEventOpen(false);
+  const handleItemSelect = (item) => {
+    // Clean up the item name by removing size info and emojis
+    let cleanedName = item.name
+      .split(",")[0]
+      .trim()
+      .replace(
+        /([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g,
+        ""
+      )
+      .trim();
+    setSelectedItemName(cleanedName);
   };
 
   return (
-    <main>
-      <h1 className="text-4xl font-bold m-6 text-center text-yellow-300">
-        Community Events
-      </h1>
-      <Weather />
-      <div className="fixed right-16 bottom-16">
-        <button
-          className="bg-yellow-500 hover:bg-yellow-300 text-blue-900 font-bold py-2 px-2 rounded-full w-20 h-20 flex items-center justify-center"
-          onClick={() => setNewEventOpen(true)}
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            className="h-8 w-8"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M12 4v16m8-8H4"
-            ></path>
-          </svg>
-        </button>
+    <main className="min-h-screen bg-slate-900 text-white p-8">
+      <h1 className="text-4xl font-bold mb-6">Shopping List</h1>
+      <div className="flex gap-8">
+        <div className="flex flex-col gap-4">
+          <NewItem onAddItem={handleAddItem} />
+          <ItemList items={items} onItemSelect={handleItemSelect} />
+        </div>
+        <MealIdeas ingredient={selectedItemName} />
       </div>
-
-      {newEventOpen && (
-        <NewEvent
-          onCreateEvent={handleCreateEvent}
-          onCloseNewEvent={handleCloseNewEvent}
-        />
-      )}
-      <EventList events={events} />
     </main>
   );
 }

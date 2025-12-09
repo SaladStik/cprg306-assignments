@@ -1,9 +1,10 @@
-import NewEvent from "./new-event";
+import NewItem from "./new-item";
 
 export default function Page() {
   return (
-    <main>
-      <NewEvent />
+    <main className="min-h-screen bg-slate-900 text-white p-8">
+      <h1 className="text-4xl font-bold mb-6">Shopping List</h1>
+      <NewItem />
     </main>
   );
 }

@@ -1,3 +1,10 @@
 {
-  "cSpell.words": ["Favourite"]
+  "cSpell.words": [
+    "Favourite"
+  ],
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#4C1650",
+    "titleBar.activeBackground": "#6B1F6F",
+    "titleBar.activeForeground": "#FDF8FD"
+  }
 }

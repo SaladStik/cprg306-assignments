@@ -1,12 +1,10 @@
-import EventList from "./event-list";
+import ItemList from "./item-list";
 
 export default function Page() {
   return (
-    <main>
-      <h1 className="text-4xl font-bold m-6 text-center text-yellow-300">
-        Community Events
-      </h1>
-      <EventList />
+    <main className="min-h-screen bg-slate-900 text-white p-8">
+      <h1 className="text-4xl font-bold mb-6">Shopping List</h1>
+      <ItemList />
     </main>
   );
 }

@@ -1,51 +1,62 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import NewEvent from "./_components/new-event";
-import EventList from "./_components/event-list";
-import NewEventButton from "./_components/new-event-button";
-import Weather from "./_components/weather";
-import SignIn from "./_components/sign-in";
 import { useUserAuth } from "./_utils/auth-context";
-import { subscribeToEvents, addEvent } from "./_services/event-services";
+import Link from "next/link";
 
 export default function Page() {
-  const { user } = useUserAuth();
+  const { user, gitHubSignIn, firebaseSignOut } = useUserAuth();
 
-  const [events, setEvents] = useState([]);
-  const [newEventOpen, setNewEventOpen] = useState(false);
-
-  useEffect(() => {
-    const unsubscribe = subscribeToEvents(setEvents);
-    return () => unsubscribe();
-  }, []);
-
-  const handleCreateEvent = (event) => {
-    event.dateCreated = new Date();
-    event.creator = { id: user.uid, name: user.displayName };
-    addEvent(event);
+  const handleSignIn = async () => {
+    try {
+      await gitHubSignIn();
+    } catch (error) {
+      console.error("Error signing in:", error);
+    }
   };
 
-  const handleCloseNewEvent = () => {
-    setNewEventOpen(false);
+  const handleSignOut = async () => {
+    try {
+      await firebaseSignOut();
+    } catch (error) {
+      console.error("Error signing out:", error);
+    }
   };
 
   return (
-    <main>
-      <h1 className="text-4xl font-bold m-6 text-center text-yellow-300">
-        Community Events
-      </h1>
-      <SignIn />
-      <Weather />
-      {user && <NewEventButton onClick={() => setNewEventOpen(true)} />}
-
-      {newEventOpen && (
-        <NewEvent
-          onCreateEvent={handleCreateEvent}
-          onCloseNewEvent={handleCloseNewEvent}
-        />
+    <main className="min-h-screen bg-slate-900 text-white p-8">
+      <h1 className="text-4xl font-bold mb-6">Shopping List</h1>
+      
+      {user ? (
+        <div className="space-y-4">
+          <p className="text-xl">
+            Welcome, {user.displayName} ({user.email})
+          </p>
+          <div className="flex gap-4">
+            <Link
+              href="/week-10/shopping-list"
+              className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded"
+            >
+              Go to Shopping List
+            </Link>
+            <button
+              onClick={handleSignOut}
+              className="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <p className="text-slate-400 mb-4">Please sign in to access your shopping list.</p>
+          <button
+            onClick={handleSignIn}
+            className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded"
+          >
+            Sign in with GitHub
+          </button>
+        </div>
       )}
-      <EventList events={events} />
     </main>
   );
 }
